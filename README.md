@@ -63,5 +63,3 @@ The built-in **Allowed locations** policy denies deployments outside the approve
 Public blob access and old TLS versions are classic storage findings. They are documented conceptually, because no storage account was deployed in this project.
 
 ---
-
-[Previous: Part 5. Conditional Access design](part-05-conditional-access-design.md) | [README](../README.md) | [Next: Part 7. Logging, KQL, alerting and investigation](part-07-logging-kql-alerting.md)
