@@ -3,7 +3,7 @@ I built this lab to learn how a company's Microsoft Azure environment is secured
 
 <p align="center">
 <img width="530" height="629" alt="Screenshot 2026-12-08 at 20 10 03" src="https://github.com/user-attachments/assets/db1a4f76-814d-4a9d-b297-27c1db528025" /></p>
-*The architecture. Everything shown was deployed, except Conditional Access, Identity Protection, PIM and Microsoft Sentinel. They need a higher licence, so I designed, reviewed or reproduced them by hand (see [Project Status](#project-status)).*
+<p align="center"><em>The architecture. Everything shown was deployed, except Conditional Access, Identity Protection, PIM and Microsoft Sentinel. They need a higher licence, so I designed, reviewed or reproduced them by hand.</em></p>
 
 
 ---
