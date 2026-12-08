@@ -4,16 +4,6 @@
 
 I built this lab to learn how a small company's Microsoft Azure environment is secured and monitored, and to prove it with evidence. It runs in an Azure subscription with a Microsoft Entra ID tenant. It covers identity protection, least-privilege access, finding and fixing risky settings with Azure Policy, logging and alerting with KQL, MITRE ATT&CK mapping and a DevSecOps pipeline. After building each control, I tested it by trying actions that should fail and by checking what showed up in the logs.
 
-```text
-Microsoft Entra ID        users and groups, security defaults, MFA, SSPR
-        |
-Azure subscription        RBAC and custom role, Defender for Cloud (Foundational CSPM)
-        |
-        +-- rg-sc900-lab  network security group, Azure Policy, Log Analytics, e-mail alert
-
-Azure DevOps              repo with branch policy --> pipeline (gitleaks scan) <-- self-hosted agent on a Mac
-```
-
 *The architecture. Everything shown was deployed, except Conditional Access, Identity Protection, PIM and Microsoft Sentinel. They need a higher licence, so I designed, reviewed or reproduced them by hand (see [Project Status](#project-status)).*
 
 ---
