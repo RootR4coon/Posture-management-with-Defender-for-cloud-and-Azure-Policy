@@ -86,8 +86,11 @@ Click any screenshot to enlarge it.
 
 | Entra tenant overview | Subscription and tenant |
 |:---:|:---:|
-| Entra tenant overview<img src="https://github.com/user-attachments/assets/8a8b264e-4411-4509-a7cd-e76669a088cf" alt="S01 Entra tenant overview" width="500" /> | Resource group overview with its region(<img src="https://github.com/user-attachments/assets/3f706779-0661-493a-847f-71b46418dfb8" alt="Subscription and tenant" width="500" />
+| Entra tenant overview <img src="https://github.com/user-attachments/assets/00e5eccd-60b3-44b6-8ca6-58fc4f7b64ce" /> | <img src="https://github.com/user-attachments/assets/ee26a299-e03b-48d9-ba4b-1224617195ce" />
+| *Tenant name and Entra ID licence tier* | *Subscription and the tenant it belongs to*
  
+<img src="https://github.com/user-attachments/assets/9ccddeae-3756-4a7f-934c-20806ff2adf4" />
+| *Resource group overview with its region* |
 
 I recorded the tenant and its licence (Entra ID Free), then the subscription and the tenant it belongs to. The licence decides which security features are available, so everything else depends on it. I created a resource group called `rg-sc900-lab` to keep everything in the project in one place. When the lab was finished, I could delete the whole group at once.
 
@@ -99,9 +102,9 @@ az group create --name "$RG" --location "$LOC"
 
 | Test users | Security groups |
 |:---:|:---:|
-| User list with all the 3 test users<img src="https://github.com/user-attachments/assets/ff727f95-e037-4019-a3fa-ba6a85802e83" /> | The members of the 3 groups <img src="https://github.com/user-attachments/assets/0077dc4f-e340-4037-abd4-72cbab9802c2" />
+| <img src="https://github.com/user-attachments/assets/8acc543c-ba5a-40fc-bf58-771e02e9da3d" /> | <img src="https://github.com/user-attachments/assets/cc929e72-e85e-42b2-8e54-967e44f26f0e" />
  
-| *The three test users* | *Members of the three security groups* |
+| *User list with all the 3 test users* | *Members of the three security groups* |
 
 I created three cloud-only users and put each in a security group that matches their job:
 
@@ -117,8 +120,8 @@ Giving access to groups instead of individuals keeps permissions easy to audit a
 
 | Security defaults | MFA registration | Authentication details |
 |:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/afebf3ab-822b-4025-be49-b29d82c78140" width="300"/> | <img src="https://github.com/user-attachments/assets/07be1401-41a5-4028-a4c8-a326cfc6bac5" width="300"/>
- | <img src="https://github.com/user-attachments/assets/c1e2a02e-cd1f-479f-ac48-f36c19117636" width="300"/> |
+| <img src="https://github.com/user-attachments/assets/66a166a4-493f-433b-b779-a1bdb3deeb32" /> | <img src="https://github.com/user-attachments/assets/aad95c4a-abdd-415e-9f9c-0fb9ae3b49ca" /> | <img src="https://github.com/user-attachments/assets/89d065e6-3645-4a52-9e0a-487133e92da2" /> |
+| *Security defaults set to Enabled* | *Carol's account and her Security info page* | *Carol's authentication details: success*
 
 Security defaults are Microsoft's baseline identity policy. They make every user register for MFA, require MFA for administrators and privileged actions, and block old sign-in methods that cannot do MFA. They cannot exclude any account, so I first registered two sign-in methods for my own admin account to avoid locking myself out.
 
@@ -128,14 +131,14 @@ Then Carol signed in, was prompted to register Microsoft Authenticator, and the 
 
 | Self-service password reset | Identity Secure Score |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/68457d25-c840-4723-b02c-a470358a1c68" /> | <img src="https://github.com/user-attachments/assets/252242c2-6e2b-4f60-a1ac-05eabadf2869" /> |
+| <img src="https://github.com/user-attachments/assets/0a735082-9c81-4641-8895-11650c09c65c" /> | <img src="https://github.com/user-attachments/assets/9da51953-ef39-4b62-9e89-b2636766f336" /> |
 | *Password reset properties with SSPR enabled* | *Identity Secure Score shows N/A: the tenant is new* |
 
 I enabled self-service password reset, so users can recover access without a help-desk ticket while still being verified. The Identity Secure Score shows **N/A** because the tenant was created today and the score had not been calculated yet. It fills in later with a list of recommended improvements.
 
 ### Step 5: Identity Protection (Reviewed)
 
-<img src="https://github.com/user-attachments/assets/39dead77-ac7f-4887-bef5-db4ad8d6d1f4" />
+<img src="https://github.com/user-attachments/assets/68e57fd8-e1b3-45cc-8bd9-445352dba282" width="500"/>
 
 *Identity Protection is a premium capability, reviewed read-only*
 
@@ -155,7 +158,7 @@ Identity Protection needs Entra ID P2, so I only reviewed it and documented how 
 
 ### Step 6: Preparing the Subscription
 
-<img src="https://github.com/user-attachments/assets/ead8c4ee-fdf8-41c8-966f-5d45212a2dc5" />
+<img src="https://github.com/user-attachments/assets/5153e6ff-cddf-4f5a-86c5-41f7a017d5a5" width="500"/>
 
 *Microsoft.Network resource provider registered on the subscription*
 
@@ -165,8 +168,8 @@ A new subscription has to register the **Microsoft.Network** resource provider b
 
 | Role assignment | Access denied (built-in role) |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/36da7b1f-053a-4377-a687-69000db22a26" /> | <img src="https://github.com/user-attachments/assets/bfacc2e3-173c-4a68-8579-3a1cd439b2e9" /> |
-| *bob.reader is the principal with the Reader role* | *Creating a network security group fails for Bob* |
+| <img src="https://github.com/user-attachments/assets/f20c71a5-e14e-4f05-a1e7-0c771e55a48a" /> | <img src="https://github.com/user-attachments/assets/8bcd0ce4-a015-44db-b2c1-067b967fb0c3" /> |
+| *Bob.reader is the principal with the Reader role* | *Creating a network security group fails for Bob* |
 
 I gave `bob.reader` the **Reader** role on the resource group only, not on the whole subscription. When Bob tried to create a network security group, it failed with an authorisation error. That refusal is the proof that his access is limited correctly.
 
@@ -181,7 +184,7 @@ Files: [`scripts/02-rbac.sh`](scripts/02-rbac.sh)
 
 | Custom role assignment | Access denied (custom role) |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/dc16a413-a1ac-4f07-a606-0ff29a3d0421" /> | <img src="https://github.com/user-attachments/assets/a57c3178-6fda-46cc-adfd-5901d9d0e991" /> |
+| <img src="https://github.com/user-attachments/assets/645e030b-bcdd-4a86-9380-d309f2bd85c9" /> | <img src="https://github.com/user-attachments/assets/c62e53aa-78a2-4300-8e81-c1151dd10b7f" /> |
 | *az role assignment list for alice.admin shows the custom role* | *Adding an inbound rule fails: Alice has read permission only* |
 
 I created a custom role, `SC900 NSG Reader`, that can only read network security groups and the resource group. I assigned it to Alice. She can view the network security group, but adding an inbound security rule is denied because she only has read permission.
@@ -201,10 +204,10 @@ Files: [`roles/sc900-nsg-reader.json.template`](roles/sc900-nsg-reader.json.temp
 
 ### Step 9: Licence Boundary and Policy Design
 
-| Conditional Access licence | Policy design |
-|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/ef5dd037-a2d3-467c-b032-da178f6132cf" /> | <img src="https://github.com/user-attachments/assets/f2dc7143-6bc0-45e8-a61f-47163889539c" /> |
-| *Conditional Access needs Entra ID P1* | *Design of five baseline policies* |
+| Conditional Access licence |
+|---|
+| <img src="https://github.com/user-attachments/assets/f2f4ff50-8cbc-479f-a379-63f73dfe2225" width="500"/> |
+| *Conditional Access needs Entra ID* |
 
 Conditional Access looks at signals (user, location, device, app, risk) and decides to allow, require MFA or block. Creating policies needs Entra ID P1, so I documented the licence boundary and designed the policies ready to deploy. Every policy starts in **report-only** mode and excludes an emergency account, so a mistake cannot lock everyone out.
 
@@ -233,15 +236,14 @@ I also reasoned through four sign-in scenarios, the way the What If tool would:
 
 | Defender plans | Defender for Cloud overview | Recommendations |
 |:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/413faa37-3ce6-4aa2-ad41-d435980524e9" /> | <img src="https://github.com/user-attachments/assets/a0879f74-8574-4201-9bc7-9f2743a9206a" />
- | <img src="https://github.com/user-attachments/assets/48904ccc-2509-49f9-80c7-69c9e7da29d6" /> |
+| <img src="https://github.com/user-attachments/assets/143a2e44-3e5c-49b7-b373-30c5aff5bdf2" /> | <img src="https://github.com/user-attachments/assets/15cfa5fa-52cb-4efd-895d-29e0679f3d0d" /> | <img src="https://github.com/user-attachments/assets/c0603b62-9fa8-4108-a87f-bd316e1daffb" /> |
 | *Foundational CSPM on, workload plans off* | *Overview with Secure Score and recommendations* | *Recommendations blade* |
 
 Defender for Cloud scores the security posture of the subscription and lists recommendations. I used the Foundational CSPM plan and left the workload-protection plans off, to keep the scope on posture management. Azure Advisor adds its own security recommendations.
 
 ### Step 11: Creating a Misconfiguration
 
-![S51 Rule creation](screenshots/part-06-defender-policy/S51-part6-nsg-rule-created-cli.png)
+<img src="https://github.com/user-attachments/assets/82b50b05-1186-470e-b395-8a59855a4924" />
 
 *allow-ssh-any created from Bash*
 
@@ -257,9 +259,9 @@ az network nsg rule create --resource-group "$RG" --nsg-name nsg-weak --name all
 
 | Before | After |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/96482aa0-9b4f-4c5e-bbee-9025319c625d" /> | <img src="https://github.com/user-attachments/assets/082ab6b2-932b-444b-874e-f1695447c190" /> |
+| <img src="https://github.com/user-attachments/assets/101e90f9-cd9f-40b1-9bac-5041b18ba7ae" /> | <img src="https://github.com/user-attachments/assets/989c0a95-c795-4db5-835a-af39348a3599" /> |
 | *Inbound rules: allow-ssh-any with source Any* | *Rule restricted to a single source IP (redacted)* |
-| ![S23 Policy compliance](screenshots/part-06-defender-policy/S23-part6-policy-noncompliant-before.png) | <img src="https://github.com/user-attachments/assets/bc2d2a5f-9cfe-4cad-8583-b8e0f1d3d27a" /> |
+| <img src="https://github.com/user-attachments/assets/560769ca-ebc5-4615-bb55-d895785829fb" /> | <img src="https://github.com/user-attachments/assets/d67f1f48-8dcf-4286-9d02-70c80235719d" /> |
 | *Policy flags the NSG as non-compliant* | *NSG reported as compliant after remediation* |
 
 I wrote a custom Azure Policy that audits NSG rules allowing management ports (22, 3389) from the internet. It flagged `nsg-weak` as non-compliant. I then restricted the rule to a single IP address and re-ran the evaluation, and the NSG became compliant.
@@ -267,10 +269,6 @@ I wrote a custom Azure Policy that audits NSG rules allowing management ports (2
 Files: [`policies/nsg-open-ports.json`](policies/nsg-open-ports.json), [`scripts/03-weak-nsg-and-policy.sh`](scripts/03-weak-nsg-and-policy.sh), [`scripts/03b-fix-nsg.sh`](scripts/03b-fix-nsg.sh)
 
 ### Step 13: Guardrail with Allowed Locations
-
-![S24 Guardrail](screenshots/part-06-defender-policy/S24-part6-allowed-locations-denied.png)
-
-*RequestDisallowedByPolicy: deployment to a forbidden region is refused*
 
 The built-in **Allowed locations** policy denies deployments outside the region I approved. A deployment to another region was refused, and the denial was also written to the Activity log, which I investigated in Phase 5.
 
@@ -287,14 +285,14 @@ The built-in **Allowed locations** policy denies deployments outside the region 
 
 ### Step 14: Collecting the Activity Log
 
-| Activity log | Workspace controls | Log export |
-|:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/7edb9052-af42-4386-b7f0-d45a2f8b5c03" /> | ![S29 Workspace controls](screenshots/part-07-logging-kql-alerting/S29-part7-workspace-daily-cap.png) | ![S30 Log export](screenshots/part-07-logging-kql-alerting/S30-part7-diagnostic-setting-export.png) |
-| *Activity log filtered to the lab* | *Daily ingestion cap and retention* | *Activity log exported to the workspace* |
+| Activity log | Workspace controls |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/83b52732-ba12-4b0e-a8a5-53a8302f0526" /> | <img src="https://github.com/user-attachments/assets/af796eca-bce6-4e5c-bef5-e955c43f1267" /> |
+| *Activity log filtered to the lab* | *Activity log exported to the workspace* |
 
 | Log streaming | Data in the workspace |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/7434e843-e605-4df7-af54-7726ad3c9f78" /> | <img src="https://github.com/user-attachments/assets/31c734e0-83e2-4dc3-89f5-6536f4f7440a" /> |
+| <img src="https://github.com/user-attachments/assets/f3170569-e2c3-4376-8466-d6ad14358ef4" /> | <img src="https://github.com/user-attachments/assets/9627e4d2-04e9-41d6-b112-a372a7ef1036" /> |
 | *Azure Activity data streaming live* | *Activity data now available in the workspace* |
 
 The portal keeps 90 days of Activity log history. I sent it to a Log Analytics workspace with a 0.1 GB daily ingestion cap and 30-day retention, using a diagnostic setting on the subscription. Then I confirmed that data was streaming in.
@@ -308,10 +306,10 @@ Files: [`scripts/04-log-analytics.sh`](scripts/04-log-analytics.sh)
 
 ### Step 15: Investigating with KQL
 
-| KQL: role assignments | KQL: NSG changes |
-|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/6445afb7-4faf-4aa8-b0fa-ab1054a9e443" /> | ![S32 KQL: NSG changes](screenshots/part-07-logging-kql-alerting/S32-part7-kql-nsg-changes.png) |
-| *Query: who changed role assignments* | *Query: changes that affect network exposure* |
+| KQL: role assignments | 
+|:---:|
+| <img src="https://github.com/user-attachments/assets/6445afb7-4faf-4aa8-b0fa-ab1054a9e443" width="500"/> | 
+| *Query: who changed role assignments* | 
 
 To have something to investigate, I created events on purpose: a role assignment created and removed, an NSG rule added and deleted, and the policy denial from Step 13. Then I asked the logbook who changed what:
 
@@ -329,9 +327,9 @@ Files: [`kql/`](kql/), [`scripts/05-generate-events.sh`](scripts/05-generate-eve
 
 | Configuration | Confirmation |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/45dbdfde-499c-48b8-81d1-110532f0f461" /> | ![S55 Action group confirmation](screenshots/part-07-logging-kql-alerting/S55-part7-action-group-confirmation.png) |
+| <img src="https://github.com/user-attachments/assets/f355db9d-a771-4927-916b-ebdd1015b62e" /> | <img src="https://github.com/user-attachments/assets/24417ff4-c045-4d00-89a9-bc005c5071c1" /> |
 | *Activity log alert that notifies my e-mail address* | *Confirmation: added to the action group ag-sc900* |
-| ![S56 Alert rule enabled](screenshots/part-07-logging-kql-alerting/S56-part7-alert-rule-activated.png) | ![S34 Alert fired](screenshots/part-07-logging-kql-alerting/S34-part7-alert-email-received.png) |
+| <img src="https://github.com/user-attachments/assets/80c88469-9d9a-4832-9556-04e0dda1ca63" /> | <img src="https://github.com/user-attachments/assets/c3c4fa7d-0ae1-44d6-9f72-596636e067b1" /> |
 | *Azure Monitor alert rule activated* | *alert-role-assignment fired after a role change* |
 
 I created an action group that sends e-mail and an Activity log alert rule, `alert-role-assignment`, that fires when a role assignment is created. The confirmation e-mail showed that the action group works, and the alert e-mail arrived after I changed a role.
@@ -348,10 +346,6 @@ To treat an alert like an incident I used a repeatable method:
 
 ### Step 17: Sentinel as a Concept
 
-![S35 Demo workspace](screenshots/part-07-logging-kql-alerting/S35-part7-demo-workspace-signinlogs.png)
-
-*Sign-in KQL on Microsoft's demo workspace*
-
 Microsoft Sentinel **collects** data through connectors, **detects** with analytics rules, **investigates** through incidents and hunting, and **responds** with automation. I did each of these steps by hand in Steps 14 to 16. Exporting sign-in logs to a workspace needs Entra ID P1 or P2, so I practised sign-in queries on Microsoft's Log Analytics demo environment instead.
 
 ---
@@ -362,7 +356,7 @@ Microsoft Sentinel **collects** data through connectors, **detects** with analyt
 
 | PowerShell installation | Module installation | Modules installed |
 |:---:|:---:|:---:|
-| ![P07 PowerShell installation](screenshots/part-04b-powershell/P07-part4b-homebrew-install-powershell.png) | ![P08 Module installation](screenshots/part-04b-powershell/P08-part4b-az-modules-installing.png) | ![P09 Modules installed](screenshots/part-04b-powershell/P09-part4b-modules-installed.png) |
+| <img src="https://github.com/user-attachments/assets/40ff42b4-b85f-48b5-8c3c-ce6cfc178e26" /> | <img src="https://github.com/user-attachments/assets/7a1acb8b-2b55-457c-8cf1-024498e1a60b" /> | <img src="https://github.com/user-attachments/assets/3a6fa91b-a1b1-440d-a001-1d2becca2e0c" /> |
 | *PowerShell installed with Homebrew* | *Az dependency packages installing* | *Az and Microsoft.Graph modules installed* |
 
 PowerShell 7 runs natively on Apple Silicon. I installed it with Homebrew, then the **Az** module for Azure resources and the **Microsoft.Graph** module for Entra ID.
@@ -380,26 +374,26 @@ Install-Module Microsoft.Graph -Scope CurrentUser
 
 | Graph sign-in | Active sessions |
 |:---:|:---:|
-| ![P10 Graph sign-in](screenshots/part-04b-powershell/P10-part4b-connect-mggraph.png) | ![P01 Active sessions](screenshots/part-04b-powershell/P01-part4b-contexts-connected.png) |
+| <img src="https://github.com/user-attachments/assets/a72f2636-f83e-4d95-bad4-6f72d67cadf6" /> | <img src="https://github.com/user-attachments/assets/08fea99b-8bb9-4ca6-98ad-7de60c8a82c3" /> |
 | *Connect-MgGraph with the requested scopes* | *Get-AzContext and Get-MgContext confirm both sessions* |
 
 I connected Graph with the minimum scopes (`User.ReadWrite.All`, `Group.ReadWrite.All`) and checked both sessions.
 
 ### Step 20: Identities and Role Assignment
 
-| Identity created | Role assignments |
-|:---:|:---:|
-| ![P02 Identity created](screenshots/part-04b-powershell/P02-part4b-user-and-group-created.png) | ![P03 Role assignments](screenshots/part-04b-powershell/P03-part4b-role-assignment-table.png) |
-| *dave.test created with Microsoft Graph* | *Reader assigned and listed with PowerShell* |
+| Identity created | 
+|:---:|
+| <img src="https://github.com/user-attachments/assets/0d14ba52-c61b-4b29-9ca0-130950dc66aa" width="500"/> |
+| *dave.test created with Microsoft Graph* |
 
 With Microsoft Graph I created a test user, `dave.test`, and a group. Then I assigned the Reader role at resource group scope and listed the assignment.
 
 ### Step 21: Auditing and Reading Logs
 
-| NSG audit | Policy state | Activity status |
-|:---:|:---:|:---:|
-| ![P04 NSG audit](screenshots/part-04b-powershell/P04-part4b-nsg-open-rule-finding.png) | ![P05 Policy state](screenshots/part-04b-powershell/P05-part4b-policy-state-noncompliant.png) | ![P06 Activity status](screenshots/part-04b-powershell/P06-part4b-kql-from-powershell.png) |
-| *Inbound rule open to the internet found* | *Policy state with the resource ID (redacted)* | *ActivityStatusValue Success for the role assignment* |
+| NSG audit | Policy state | 
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/db13b534-aba2-4c5e-b579-3779fd6b7ef0" /> | <img src="https://github.com/user-attachments/assets/2c7dac28-7117-470e-93b0-55f7be2b0c1e" /> |
+| *Policy state with the resource ID (redacted)* | *ActivityStatusValue Success for the role assignment* |
 
 PowerShell found the NSG rule open to the internet, read the Azure Policy compliance state and queried the Activity log, so the same checks from the portal can be repeated from a script. Attackers also use PowerShell (**T1059.001** in MITRE ATT&CK), but every action still appears in the Activity log with the identity that ran it.
 
@@ -416,15 +410,6 @@ Files: [`scripts/powershell/`](scripts/powershell/)
 ## Phase 7: MITRE ATT&CK
 
 ### Step 22: Mapping the Lab to ATT&CK
-
-| ATT&CK technique | Tagged alert |
-|:---:|:---:|
-| ![S36 ATT&CK technique](screenshots/part-07b-mitre-attack/S36-part7b-attack-technique-t1110.png) | ![S37 Tagged alert](screenshots/part-07b-mitre-attack/S37-part7b-alert-description-attack-tag.png) |
-| *T1110 Brute Force: mitigations and detection* | *Alert description carries the ATT&CK technique* |
-
-![S38 Navigator layer](screenshots/part-07b-mitre-attack/S38-part7b-navigator-layer.png)
-
-*ATT&CK Navigator layer with the techniques covered by the lab*
 
 MITRE ATT&CK is a public catalogue of how real attackers work. A **tactic** is the goal at a stage (for example Credential Access) and a **technique** is the method (for example Brute Force, T1110). I mapped each risk in this lab to a technique, a way to prevent it and a way to detect it, and tagged my alert with the technique ID.
 
@@ -450,26 +435,27 @@ The misconfigurations chain into one realistic attack, and each control breaks o
 
 | Branch policy | Direct push blocked |
 |:---:|:---:|
-| ![S40 Branch policy](screenshots/part-08-azure-devops/S40-part8-branch-policy-saved.png) | ![S41 Direct push blocked](screenshots/part-08-azure-devops/S41-part8-push-to-main-blocked.png) |
-| *Branch policies on main* | *remote rejected: a direct push to main is refused* |
+| <img src="https://github.com/user-attachments/assets/3ce58ce1-d7f5-419f-9cae-1f19b9796e8e"  width="500"/> | <img src="https://github.com/user-attachments/assets/f91c2330-fcac-4d38-a504-9efd957cdda2" width="600"/> | <img src="https://github.com/user-attachments/assets/5a61dffc-7f43-4e5c-8472-6404148a477a" />
+
+| *Branch policies on main* | *remote rejected: a direct push to main is refused* | *Pull request completed through the branch policy*
 
 `main` requires a reviewer, resolved comments and a passing build. I tried to push directly to `main` and the push was rejected, so every change has to go through a pull request.
 
 ### Step 24: Secrets and Service Connection
 
-| Library variable group | Service connection |
-|:---:|:---:|
-| ![S42 Library variable group](screenshots/part-08-azure-devops/S42-part8-secret-variable-locked.png) | ![S43 Service connection](screenshots/part-08-azure-devops/S43-part8-service-connection-scope.png) |
-| *Library variable group with a locked secret* | *Service connection scoped to the resource group* |
-
 Secrets are stored as locked pipeline variables, never in the repository, so the value stays hidden. The Azure service connection uses **workload identity federation**, so there is no stored password, and it is scoped to the resource group instead of the subscription.
 
 ### Step 25: Self-Hosted Agent and Secret-Scanning Pipeline
 
-| Self-hosted agent | Pipeline: secret found | Pipeline: clean |
-|:---:|:---:|:---:|
-| ![S44 Self-hosted agent](screenshots/part-08-azure-devops/S44-part8-agent-online.png) | ![S45 Pipeline: secret found](screenshots/part-08-azure-devops/S45-part8-pipeline-fails-on-secret.png) | ![S46 Pipeline: clean](screenshots/part-08-azure-devops/S46-part8-pipeline-succeeds.png) |
-| *Mac agent online in the Default pool* | *Scan fails on a planted fake token* | *Scan passes after the token is removed* |
+| Self-hosted agent | Pipeline: secret found |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/598f7727-c5bf-42e7-89de-8b38c8ec6bf6" /> | <img src="https://github.com/user-attachments/assets/41d7aa9a-3d74-490f-832e-05aef18e2163" /> |
+| *Azure Pipelines in Bash* | *Project settings: The default is listening for jobs* |
+
+| Gitleaks FAILED| Gitleaks SUCCESS|
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/58056475-94c0-47ef-b267-7f7e375ae469" /> | <img src="https://github.com/user-attachments/assets/d6dac2c5-e9dc-488d-86b0-5398aa795003" /> 
+| *Gitleaks fails on a planted fake token* | *Gitleaks passes after the token is removed* |
 
 The pipeline runs on a self-hosted agent on my Mac and scans the repository with gitleaks. To prove it works, I planted a fake token and the scan failed. After I removed it, the scan passed.
 
@@ -488,10 +474,6 @@ Files: [`pipelines/azure-pipelines.yml`](pipelines/azure-pipelines.yml)
 
 ### Step 26: Permissions
 
-![S47 Reader permissions](screenshots/part-08-azure-devops/S47-part8-reader-denied-push.png)
-
-*A Reader cannot push to the repository*
-
 A user in the **Readers** group can view the repository but not push. The organisation is connected to Entra ID, so security defaults and MFA also protect Azure DevOps sign-ins.
 
 ---
@@ -500,17 +482,10 @@ A user in the **Readers** group can view the repository but not push. The organi
 
 ### Step 27: Compliance Portals
 
-![S48 Compliance portals](screenshots/part-09-compliance/S48-part9-compliance-portals.png)
-
-*Service Trust Portal and Microsoft Purview*
 
 The **Service Trust Portal** publishes audit reports for Microsoft cloud services, for example the ISO 27001 report for Azure. **Microsoft Purview** covers Compliance Manager, sensitivity labels, data loss prevention, data lifecycle management and eDiscovery. I reviewed both read-only.
 
 ### Step 28: Teardown
-
-![S49 Teardown](screenshots/part-11-cleanup/S49-part11-cleanup-rg-gone.png)
-
-*Resource group removed*
 
 I removed everything the lab created. The script deletes the diagnostic setting, the workspace, the resource group and the custom policy and role. The rest I removed by hand:
 * the test users, groups and the app registration for the service connection in Entra ID
