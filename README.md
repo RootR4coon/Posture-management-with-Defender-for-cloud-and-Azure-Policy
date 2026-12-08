@@ -1,10 +1,10 @@
 # Azure Security Lab: Identity, Access, Detection and DevSecOps
+I built this lab to learn how a company's Microsoft Azure environment is secured and monitored. It runs in an Azure subscription with a Microsoft Entra ID tenant. It covers identity protection, least-privilege access, finding and fixing risky settings with Azure Policy, logging and alerting with KQL, MITRE ATT&CK mapping and a DevSecOps pipeline. After building each control, I tested it by trying actions that should fail and by checking what showed up in the logs.
 
-<img width="629" height="457" alt="Screenshot 2026-12-08 at 11 21 09" src="https://github.com/user-attachments/assets/b7a77296-d91b-4bd1-b942-2e097f4ac181" />
-
-I built this lab to learn how a small company's Microsoft Azure environment is secured and monitored, and to prove it with evidence. It runs in an Azure subscription with a Microsoft Entra ID tenant. It covers identity protection, least-privilege access, finding and fixing risky settings with Azure Policy, logging and alerting with KQL, MITRE ATT&CK mapping and a DevSecOps pipeline. After building each control, I tested it by trying actions that should fail and by checking what showed up in the logs.
-
+<p align="center">
+<img width="530" height="629" alt="Screenshot 2026-12-08 at 20 10 03" src="https://github.com/user-attachments/assets/db1a4f76-814d-4a9d-b297-27c1db528025" /></p>
 *The architecture. Everything shown was deployed, except Conditional Access, Identity Protection, PIM and Microsoft Sentinel. They need a higher licence, so I designed, reviewed or reproduced them by hand (see [Project Status](#project-status)).*
+
 
 ---
 
