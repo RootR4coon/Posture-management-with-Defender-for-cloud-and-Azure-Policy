@@ -2,7 +2,7 @@
 I built this lab to learn how a company's Microsoft Azure environment is secured and monitored. It runs in an Azure subscription with a Microsoft Entra ID tenant. It covers identity protection, least-privilege access, finding and fixing risky settings with Azure Policy, logging and alerting with KQL, MITRE ATT&CK mapping and a DevSecOps pipeline. After building each control, I tested it by trying actions that should fail and by checking what showed up in the logs.
 
 <p align="center">
-<img width="530" height="629"alt="Screenshot 2026-12-09 at 15 30 26" src="https://github.com/user-attachments/assets/b28e39d5-8681-41a3-91e0-c38bd7f58046" /></p>
+<img width="530" height="629" src="https://github.com/user-attachments/assets/7cf14b79-a468-429a-8a2b-df090d473caa" /></p>
 <p align="center"><em>The architecture. Everything shown was deployed, except Conditional Access, Identity Protection, PIM and Microsoft Sentinel. They need a higher licence, so I designed, reviewed or reproduced them by hand.</em></p>
 
 
