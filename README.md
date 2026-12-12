@@ -86,11 +86,12 @@ Click any screenshot to enlarge it.
 
 | Entra tenant overview | Subscription and tenant |
 |:---:|:---:|
-| Entra tenant overview <img src="https://github.com/user-attachments/assets/00e5eccd-60b3-44b6-8ca6-58fc4f7b64ce" /> | <img src="https://github.com/user-attachments/assets/ee26a299-e03b-48d9-ba4b-1224617195ce" />
-| *Tenant name and Entra ID licence tier* | *Subscription and the tenant it belongs to*
- 
-<img src="https://github.com/user-attachments/assets/9ccddeae-3756-4a7f-934c-20806ff2adf4" />
-| *Resource group overview with its region* |
+| <img src="https://github.com/user-attachments/assets/00e5eccd-60b3-44b6-8ca6-58fc4f7b64ce" /> | <img src="https://github.com/user-attachments/assets/ee26a299-e03b-48d9-ba4b-1224617195ce" /> |
+| *Tenant name and Entra ID licence tier* | *Subscription and the tenant it belongs to* |
+
+<img src="https://github.com/user-attachments/assets/9ccddeae-3756-4a7f-934c-20806ff2adf4" width="500" />
+
+*Resource group overview with its region*
 
 I recorded the tenant and its licence (Entra ID Free), then the subscription and the tenant it belongs to. The licence decides which security features are available, so everything else depends on it. I created a resource group called `rg-sc900-lab` to keep everything in the project in one place. When the lab was finished, I could delete the whole group at once.
 
@@ -102,8 +103,7 @@ az group create --name "$RG" --location "$LOC"
 
 | Test users | Security groups |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/8acc543c-ba5a-40fc-bf58-771e02e9da3d" /> | <img src="https://github.com/user-attachments/assets/cc929e72-e85e-42b2-8e54-967e44f26f0e" />
- 
+| <img src="https://github.com/user-attachments/assets/8acc543c-ba5a-40fc-bf58-771e02e9da3d" /> | <img src="https://github.com/user-attachments/assets/cc929e72-e85e-42b2-8e54-967e44f26f0e" /> |
 | *User list with all the 3 test users* | *Members of the three security groups* |
 
 I created three cloud-only users and put each in a security group that matches their job:
@@ -129,12 +129,12 @@ Then Carol signed in, was prompted to register Microsoft Authenticator, and the 
 
 ### Step 4: Self-Service Password Reset and Identity Secure Score
 
-| Self-service password reset | Identity Secure Score |
-|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/0a735082-9c81-4641-8895-11650c09c65c" /> | <img src="https://github.com/user-attachments/assets/9da51953-ef39-4b62-9e89-b2636766f336" /> |
-| *Password reset properties with SSPR enabled* | *Identity Secure Score shows N/A: the tenant is new* |
+| Self-service password reset | Identity Secure Score before| Identity Secure Score after|
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/0a735082-9c81-4641-8895-11650c09c65c" width="500"/> | <img src="https://github.com/user-attachments/assets/9da51953-ef39-4b62-9e89-b2636766f336" width="500"/> | <img src="https://github.com/user-attachments/assets/851c9c32-818e-4f58-aa2d-76a812ae82c2" width="500"/>
+| *Password reset properties with SSPR enabled* | *_N/A: the tenant was new and the score had not been calculated yet_* | *_Score after the assesment had completed_|
 
-I enabled self-service password reset, so users can recover access without a help-desk ticket while still being verified. The Identity Secure Score shows **N/A** because the tenant was created today and the score had not been calculated yet. It fills in later with a list of recommended improvements.
+I enabled self-service password reset, so users can recover access without a help-desk ticket while still being verified. When I first opened the Identity Secure Score it showed **N/A**, because the tenant had only just been created. Once the assessment had completed, the score was calculated and the recommended improvement actions appeared. The score measures how closely an identity configuration follows Microsoft's best practice, and it reflects controls I had enabled such as security defaults and MFA.
 
 ### Step 5: Identity Protection (Reviewed)
 
@@ -205,9 +205,9 @@ Files: [`roles/sc900-nsg-reader.json.template`](roles/sc900-nsg-reader.json.temp
 ### Step 9: Licence Boundary and Policy Design
 
 | Conditional Access licence |
-|---|
-| <img src="https://github.com/user-attachments/assets/f2f4ff50-8cbc-479f-a379-63f73dfe2225" width="500"/> |
-| *Conditional Access needs Entra ID* |
+|:---:|
+| <img src="https://github.com/user-attachments/assets/f2f4ff50-8cbc-479f-a379-63f73dfe2225" width="500" /> |
+| *Conditional Access needs Entra ID P1* |
 
 Conditional Access looks at signals (user, location, device, app, risk) and decides to allow, require MFA or block. Creating policies needs Entra ID P1, so I documented the licence boundary and designed the policies ready to deploy. Every policy starts in **report-only** mode and excludes an emergency account, so a mistake cannot lock everyone out.
 
@@ -285,7 +285,7 @@ The built-in **Allowed locations** policy denies deployments outside the region 
 
 ### Step 14: Collecting the Activity Log
 
-| Activity log | Workspace controls |
+| Activity log | Log export |
 |:---:|:---:|
 | <img src="https://github.com/user-attachments/assets/83b52732-ba12-4b0e-a8a5-53a8302f0526" /> | <img src="https://github.com/user-attachments/assets/af796eca-bce6-4e5c-bef5-e955c43f1267" /> |
 | *Activity log filtered to the lab* | *Activity log exported to the workspace* |
@@ -306,10 +306,10 @@ Files: [`scripts/04-log-analytics.sh`](scripts/04-log-analytics.sh)
 
 ### Step 15: Investigating with KQL
 
-| KQL: role assignments | 
+| KQL: role assignments |
 |:---:|
-| <img src="https://github.com/user-attachments/assets/6445afb7-4faf-4aa8-b0fa-ab1054a9e443" width="500"/> | 
-| *Query: who changed role assignments* | 
+| <img src="https://github.com/user-attachments/assets/6445afb7-4faf-4aa8-b0fa-ab1054a9e443" width="500" /> |
+| *Query: who changed role assignments* |
 
 To have something to investigate, I created events on purpose: a role assignment created and removed, an NSG rule added and deleted, and the policy denial from Step 13. Then I asked the logbook who changed what:
 
@@ -390,7 +390,7 @@ With Microsoft Graph I created a test user, `dave.test`, and a group. Then I ass
 
 ### Step 21: Auditing and Reading Logs
 
-| NSG audit | Policy state | 
+| Policy state | Activity status |
 |:---:|:---:|
 | <img src="https://github.com/user-attachments/assets/db13b534-aba2-4c5e-b579-3779fd6b7ef0" /> | <img src="https://github.com/user-attachments/assets/2c7dac28-7117-470e-93b0-55f7be2b0c1e" /> |
 | *Policy state with the resource ID (redacted)* | *ActivityStatusValue Success for the role assignment* |
@@ -413,17 +413,10 @@ Files: [`scripts/powershell/`](scripts/powershell/)
 
 MITRE ATT&CK is a public catalogue of how real attackers work. A **tactic** is the goal at a stage (for example Credential Access) and a **technique** is the method (for example Brute Force, T1110). I mapped each risk in this lab to a technique, a way to prevent it and a way to detect it, and tagged my alert with the technique ID.
 
-| Lab activity | Tactic | Technique | Prevent with | Detect with |
-|---|---|---|---|---|
-| Repeated wrong passwords | Credential Access | T1110 Brute Force | MFA, smart lockout | Sign-in logs |
-| Stolen valid password used | Initial Access, Persistence | T1078.004 Cloud Accounts | Security defaults, Conditional Access design | Sign-in logs |
-| Attacker adds a role assignment | Persistence, Privilege Escalation | T1098.003 Additional Cloud Roles | Least-privilege RBAC | Activity log KQL, e-mail alert |
-| SSH open to Any | Initial Access | T1133 External Remote Services | Restrict NSG sources, Azure Policy | Custom policy audit |
-| Unapproved region | Defense Evasion | T1535 Unused/Unsupported Cloud Regions | Allowed locations policy | Policy deny in Activity log |
-| Secret committed to Git | Credential Access | T1552.001 Credentials In Files | Secret variables, secret scanning | Failed gitleaks step |
-| Tampered pipeline | Initial Access | T1195 Supply Chain Compromise | Branch policies, build validation | Azure DevOps audit log |
-| Diagnostic settings deleted | Defense Evasion | T1562.008 Disable Cloud Logs | Azure Policy, locks | Activity log |
-| Script runs with stolen credentials | Execution | T1059.001 PowerShell | Least privilege, MFA | Activity log by Caller |
+| Branch policy | Direct push blocked | Pull request completed |
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/3ce58ce1-d7f5-419f-9cae-1f19b9796e8e" /> | <img src="https://github.com/user-attachments/assets/f91c2330-fcac-4d38-a504-9efd957cdda2" /> | <img src="https://github.com/user-attachments/assets/5a61dffc-7f43-4e5c-8472-6404148a477a" /> |
+| *Branch policies on main* | *remote rejected: a direct push to main is refused* | *Pull request completed through the branch policy* |
 
 The misconfigurations chain into one realistic attack, and each control breaks one link: SSH exposed (T1133), password guessing (T1110), valid account (T1078.004), extra role (T1098.003), unmonitored region (T1535), logs disabled (T1562.008).
 
@@ -447,14 +440,14 @@ Secrets are stored as locked pipeline variables, never in the repository, so the
 
 ### Step 25: Self-Hosted Agent and Secret-Scanning Pipeline
 
-| Self-hosted agent | Pipeline: secret found |
+| Pipeline file | Agent |
 |:---:|:---:|
 | <img src="https://github.com/user-attachments/assets/598f7727-c5bf-42e7-89de-8b38c8ec6bf6" /> | <img src="https://github.com/user-attachments/assets/41d7aa9a-3d74-490f-832e-05aef18e2163" /> |
-| *Azure Pipelines in Bash* | *Project settings: The default is listening for jobs* |
+| *azure-pipelines.yml created from Bash* | *Default pool: the agent is online and listening for jobs* |
 
-| Gitleaks FAILED| Gitleaks SUCCESS|
+| Gitleaks FAILED | Gitleaks SUCCESS |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/58056475-94c0-47ef-b267-7f7e375ae469" /> | <img src="https://github.com/user-attachments/assets/d6dac2c5-e9dc-488d-86b0-5398aa795003" /> 
+| <img src="https://github.com/user-attachments/assets/58056475-94c0-47ef-b267-7f7e375ae469" /> | <img src="https://github.com/user-attachments/assets/d6dac2c5-e9dc-488d-86b0-5398aa795003" /> |
 | *Gitleaks fails on a planted fake token* | *Gitleaks passes after the token is removed* |
 
 The pipeline runs on a self-hosted agent on my Mac and scans the repository with gitleaks. To prove it works, I planted a fake token and the scan failed. After I removed it, the scan passed.
@@ -482,17 +475,26 @@ A user in the **Readers** group can view the repository but not push. The organi
 
 ### Step 27: Compliance Portals
 
+| Service Trust Portal (ISO certificate) | Microsoft Purview |
+|:---:|:---:|
+| <img  src="https://github.com/user-attachments/assets/d78c8bd6-0d84-4ec0-9662-129f6a202725" width="430"/> | <img src="https://github.com/user-attachments/assets/3db46614-6325-4312-983b-513a16688150" width="500"/> |
+| *Azure and Dynamics 365 online services: ISO/IEC 27001 and 27701 certificate* | *Purview overview* |
 
-The **Service Trust Portal** publishes audit reports for Microsoft cloud services, for example the ISO 27001 report for Azure. **Microsoft Purview** covers Compliance Manager, sensitivity labels, data loss prevention, data lifecycle management and eDiscovery. I reviewed both read-only.
+Under the cloud shared responsibility model, Microsoft secures the underlying infrastructure while the customer configures data and identity controls. In the **Service Trust Portal** I found the certificate for Azure and Dynamics 365 online services. It shows that an independent auditor has verified the services against **ISO/IEC 27001** (information security management) and **ISO/IEC 27701** (privacy information management). I also reviewed **Microsoft Purview**, which brings together Compliance Manager (compliance score), sensitivity labels, data loss prevention, data lifecycle management and eDiscovery. I reviewed both read-only.
 
 ### Step 28: Teardown
+
+| Activity log after the lab | KQL after the lab | Subscription cost |
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/a9de0c37-ff6b-4e61-be5e-682e2e05db43" /> | <img src="https://github.com/user-attachments/assets/5790bc6d-a29d-4371-bef0-fa4d8134d604" /> | <img src="https://github.com/user-attachments/assets/53f78aff-31b1-49fb-a28e-e8edf7c0d308" /> |
+| *Activity log after the lab* | *KQL query after the lab* | *Cost analysis for the subscription* |
+
+After finishing the lab I reviewed the Activity log and ran my KQL query once more. Together they show the audit trail of what I created, changed and deleted during the project. Finally, I opened Cost Management for the subscription. The total cost of the whole lab was **0.52 SEK (about $0.03)**.
 
 I removed everything the lab created. The script deletes the diagnostic setting, the workspace, the resource group and the custom policy and role. The rest I removed by hand:
 * the test users, groups and the app registration for the service connection in Entra ID
 * the service connection and project in Azure DevOps, and every personal access token
 * the self-hosted agent, with `./config.sh remove`
-
-Files: [`scripts/99-cleanup.sh`](scripts/99-cleanup.sh)
 
 ---
 
