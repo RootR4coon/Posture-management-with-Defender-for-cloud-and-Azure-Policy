@@ -131,8 +131,8 @@ Then Carol signed in, was prompted to register Microsoft Authenticator, and the 
 
 | Self-service password reset | Identity Secure Score before| Identity Secure Score after|
 |:---:|:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/0a735082-9c81-4641-8895-11650c09c65c" width="500"/> | <img src="https://github.com/user-attachments/assets/9da51953-ef39-4b62-9e89-b2636766f336" width="500"/> | <img src="https://github.com/user-attachments/assets/851c9c32-818e-4f58-aa2d-76a812ae82c2" width="500"/>
-| *Password reset properties with SSPR enabled* | *_N/A: the tenant was new and the score had not been calculated yet_* | *_Score after the assesment had completed_|
+| <img src="https://github.com/user-attachments/assets/0a735082-9c81-4641-8895-11650c09c65c" width="500"/> | <img src="https://github.com/user-attachments/assets/9da51953-ef39-4b62-9e89-b2636766f336" width="500"/> | <img src="https://github.com/user-attachments/assets/7815f5b9-3ee4-4138-8d21-55a062d963ee"  width="500"/>
+| *Password reset properties with SSPR enabled* | *_N/A: the tenant was new and the score had not been calculated yet_* | *_Score after the assesment had completed_* |
 
 I enabled self-service password reset, so users can recover access without a help-desk ticket while still being verified. When I first opened the Identity Secure Score it showed **N/A**, because the tenant had only just been created. Once the assessment had completed, the score was calculated and the recommended improvement actions appeared. The score measures how closely an identity configuration follows Microsoft's best practice, and it reflects controls I had enabled such as security defaults and MFA.
 
@@ -184,7 +184,7 @@ Files: [`scripts/02-rbac.sh`](scripts/02-rbac.sh)
 
 | Custom role assignment | Access denied (custom role) |
 |:---:|:---:|
-| <img src="https://github.com/user-attachments/assets/645e030b-bcdd-4a86-9380-d309f2bd85c9" /> | <img src="https://github.com/user-attachments/assets/c62e53aa-78a2-4300-8e81-c1151dd10b7f" /> |
+| <img src="https://github.com/user-attachments/assets/645e030b-bcdd-4a86-9380-d309f2bd85c9" /> | <img src="https://github.com/user-attachments/assets/7d15a0e1-7e11-4714-9976-7d3f2fd40486" /> |
 | *az role assignment list for alice.admin shows the custom role* | *Adding an inbound rule fails: Alice has read permission only* |
 
 I created a custom role, `SC900 NSG Reader`, that can only read network security groups and the resource group. I assigned it to Alice. She can view the network security group, but adding an inbound security rule is denied because she only has read permission.
